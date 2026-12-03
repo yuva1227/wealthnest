@@ -4,16 +4,113 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WealthNest</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="app">
     <header class="app-header">
       <h1>WealthNest</h1>
-      <p class="subtitle">Track money from home, daily expenses, and savings.</p>
+      <p class="subtitle">Track money from home, daily expenses, and month-end savings.</p>
     </header>
 
-    <main>
+    <main class="stack">
+      <!-- Balance Dashboard (Part 3) -->
+      <section class="card" aria-labelledby="dashboardHeading">
+        <div class="card-head">
+          <h2 id="dashboardHeading">Balance Dashboard</h2>
+        </div>
+
+        <div class="balance-hero" id="balanceHero">
+          <span class="stat-label">Current Balance</span>
+          <strong class="hero-value" id="currentBalance">₹0</strong>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Total Received</span>
+            <strong class="stat-value is-income" id="totalReceived">₹0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Total Spent</span>
+            <strong class="stat-value is-expense" id="totalSpent">₹0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Maximum Expense</span>
+            <strong class="stat-value" id="maxExpense">—</strong>
+            <span class="stat-note" id="maxExpenseNote">No expenses yet</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Minimum Expense</span>
+            <strong class="stat-value" id="minExpense">—</strong>
+            <span class="stat-note" id="minExpenseNote">No expenses yet</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Money Tracker (Part 2 + Part 5 Edge Cases) -->
+      <section class="card" aria-labelledby="trackerHeading">
+        <div class="card-head">
+          <h2 id="trackerHeading">Money Tracker</h2>
+        </div>
+
+        <form id="entryForm" class="entry-form" novalidate>
+          <div class="type-row" role="radiogroup" aria-label="Entry type">
+            <button type="button" id="btnExpense" class="type-btn is-active" aria-pressed="true">Expense</button>
+            <button type="button" id="btnIncome" class="type-btn" aria-pressed="false">Money Received</button>
+          </div>
+          <input type="hidden" id="entryType" value="expense">
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="entryAmount">Amount (Rs)</label>
+              <input type="text" id="entryAmount" inputmode="decimal" placeholder="e.g. 80" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="entryDate">Date</label>
+              <input type="date" id="entryDate">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="entryReason">Reason</label>
+            <input type="text" id="entryReason" maxlength="100" placeholder="e.g. Food, Travel, Money from home" autocomplete="off">
+          </div>
+
+          <p class="form-message" id="formMessage" role="alert"></p>
+
+          <button type="submit" id="saveBtn" class="btn-save">Save</button>
+        </form>
+      </section>
+
+      <!-- Savings Predictor (Part 4) -->
+      <section class="card" aria-labelledby="predictorHeading">
+        <div class="card-head">
+          <h2 id="predictorHeading">Savings Predictor</h2>
+          <span class="entry-count" id="predictorMonthLabel">This month</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Estimated Month-End Balance</span>
+            <strong class="stat-value" id="estMonthEndBalance">₹0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Possible Savings</span>
+            <strong class="stat-value is-income" id="possibleSavings">₹0</strong>
+          </div>
+        </div>
+
+        <p class="predictor-pace" id="predictorPaceText">Add expenses to see your daily spending pace.</p>
+
+        <div class="goal-box">
+          <label for="savingsGoalInput">Monthly Savings Goal (Rs)</label>
+          <input type="text" id="savingsGoalInput" inputmode="decimal" value="2000" autocomplete="off">
+          <p class="goal-status" id="goalStatusText"></p>
+        </div>
+      </section>
+
+      <!-- Saved Entries List -->
       <section class="card" aria-labelledby="entriesHeading">
         <div class="card-head">
           <h2 id="entriesHeading">Saved Entries</h2>
@@ -23,9 +120,9 @@
       </section>
     </main>
 
-    <footer id="version">Part 1</footer>
+    <footer id="version">Part 5</footer>
   </div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
